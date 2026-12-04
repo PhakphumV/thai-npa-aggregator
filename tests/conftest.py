@@ -114,3 +114,22 @@ def malformed_payload():
 @pytest.fixture
 def fake_clock():
     return FakeClock()
+
+
+NORMALIZATION = Path(__file__).parent / "fixtures" / "normalization"
+
+
+@pytest.fixture
+def raw_rows():
+    return json.loads((NORMALIZATION / "raw_rows.json").read_text(encoding="utf-8"))
+
+
+@pytest.fixture
+def admin():
+    """A deliberately tiny administrative reference, so unmatched names are testable."""
+    normalize = require("npa_ingest.normalize")
+    return normalize.AdminIndex(
+        provinces={"พระนครศรีอยุธยา": "14", "กรุงเทพมหานคร": "10", "ขอนแก่น": "40", "นครราชสีมา": "30"},
+        districts={("14", "บางปะอิน"): "1401", ("40", "เมืองขอนแก่น"): "4001"},
+        subdistricts={("1401", "สามเรือน"): "140101"},
+    )
