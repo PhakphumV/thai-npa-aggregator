@@ -81,6 +81,17 @@ Writes `data/assets.csv`, `data/assets.csv.review.csv` (source record, code, sev
 raw value, reason) and `data/assets.csv.summary.json`. Deterministic: the same input produces
 byte-identical output.
 
+## Validating against the contract
+
+```bash
+PYTHONPATH=src python3 -m npa_ingest validate --csv data/assets.csv
+```
+
+Checks header order, types, nullability, enums, ranges and the uniqueness of `id` and
+(`source_id`, `source_code`) against `src/npa_ingest/data/assets.schema.json` (v1.0.0), the
+machine-readable twin of `docs/schema/canonical-asset.md`. Prints one line per violation and
+exits non-zero when anything is wrong, so it can gate a pipeline.
+
 
 ## Status
 
