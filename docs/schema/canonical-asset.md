@@ -1,8 +1,18 @@
 # Canonical asset schema — v1.0.0
 
 The contract between normalization (L1) and every consumer of `assets.csv` (PRD §4 and §6).
-This document is the readable form; the machine-readable version arrives with the contract
-validator (#28) and must not disagree with this file.
+This document is the readable form. The machine-readable twin is
+`src/npa_ingest/data/assets.schema.json` (contract `assets`, version `1.0.0`); a test compares
+the two column by column, so they cannot drift apart.
+
+Validate any `assets.csv` with:
+
+```bash
+PYTHONPATH=src python3 -m npa_ingest validate --csv data/assets.csv
+```
+
+Exit code 0 means valid, 1 means at least one violation. Each violation names the line, the
+field, a code and a reason, e.g. `line 2: asset_type: ENUM: 'villa' is not one of house, …`.
 
 Column order is part of the contract. Clients accept the same major version and ignore
 unknown trailing columns; removing, renaming, reordering, or redefining a column is a major
@@ -60,6 +70,19 @@ change and needs a new `/feed/v2/` path.
 | 35 | `quality_score` | int | yes | 0–100 completeness and geo precision, later |
 
 `raw_hash` and `raw_payload` are service-only and never exported.
+
+## Validation rules
+
+The validator enforces, in this order: header names and order (a missing, extra, or reordered
+column is a file-level violation), row width, then per column: nullability, no leading or
+trailing whitespace, type (integers without separators; decimals with exactly the declared
+number of places; RFC 3339 UTC timestamps), enum membership, string patterns, lengths, and
+numeric ranges. Finally two uniqueness constraints: `id`, and the pair
+(`source_id`, `source_code`). A duplicate reports the line that claimed the value first.
+
+What it deliberately does not check: cross-field arithmetic (`discount_pct` against its
+formula) and business rules that belong to the feed stage, so a curated override cannot make a
+valid row fail.
 
 ## Mapping rules for the first source (GSB)
 
