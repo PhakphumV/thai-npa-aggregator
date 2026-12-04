@@ -69,7 +69,7 @@ change and needs a new `/feed/v2/` path.
 | `source_id` | — | constant `GSB` |
 | `source_code` | `asset_id` | as-is, string |
 | `source_url` | — | built from `asset_group_id_npa` + `asset_type_id` (already in the L0 row) |
-| `asset_type` | `asset_type_desc` + `asset_subtype_desc` | Thai synonym dictionary, subtype wins when both are present |
+| `asset_type` | `asset_type_desc` + `asset_subtype_desc` | Thai synonym dictionary, subtype wins when both are present. `ที่ดินพร้อมสิ่งปลูกสร้าง` with no subtype maps to `other`: the source does not classify those assets (1,804 of 4,342 in the first live run) |
 | `title` | `asset_name`, `village`, `building` | first non-empty, whitespace-collapsed, truncated to 120 chars |
 | `province` | `province_name` | trimmed |
 | `province_code` | `province_name` | bundled reference table; unmatched → null + `LOCATION_UNMATCHED` |
@@ -79,8 +79,8 @@ change and needs a new `/feed/v2/` path.
 | `land_area_sqw` | `land_area_sqw` | already square wah; `dec(1)` |
 | `usable_area_sqm` | `usable_area_sqm` | `dec(2)` |
 | `bedrooms`, `bathrooms`, `floors` | not published | null |
-| `price_thb` | `price_thb` | integer THB; reject ≤ 0 |
-| `list_price_thb` | `price_normal_thb` | integer THB; reject ≤ 0 |
+| `price_thb` | `price_thb` | integer THB; ≤ 0 is `PRICE_INVALID` |
+| `list_price_thb` | `price_normal_thb` | integer THB; ≤ 0 means *not published* and becomes null without an exception (the source writes `0` for 214 records) |
 | `discount_pct` | — | derived, see below |
 | `price_per_sqw` | — | derived, see below |
 | `price_per_sqm` | — | derived, see below |
@@ -124,6 +124,18 @@ reference, the field, the raw value, and a reason. Nothing is silently guessed o
 | `AREA_INVALID` | `ERROR` | area negative or unparseable when present | field null, row kept |
 | `LOCATION_UNMATCHED` | `REVIEW` | admin name has no code in the reference table | code null, name kept |
 | `ID_COLLISION` | `ERROR` | derived `id` already claimed by another source record | row excluded |
+
+## Reference data
+
+`src/npa_ingest/data/thailand_provinces.json` holds the 77 province names mapped to their
+official numeric codes. It is administrative reference data only — no listing content.
+
+- Provenance: taken from the selected source's own province lookup on 2026-12-04, which
+  renders the same 77 rows (name + DOPA code) that every Thai government site uses.
+- District and subdistrict tables are **not** bundled yet. Their codes stay null, and no
+  `LOCATION_UNMATCHED` is raised for a level whose table is absent: a missing reference table
+  is a recorded gap, not a mismatched name. Flagging 4,342 × 2 absent districts as review
+  items would drown the queue that actually matters.
 
 ## Determinism
 

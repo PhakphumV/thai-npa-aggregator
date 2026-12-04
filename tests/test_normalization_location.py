@@ -10,14 +10,14 @@ def normalize():
 
 def test_province_code_known(admin):
     row = {"source_id": "GSB", "source_code": "1", "province": "  พระนครศรีอยุธยา ",
-           "district": "บางปะอิน", "subdistrict": "สามเรือน"}
+           "district": "บางปะอิน", "subdistrict": "สามเรือน", "price_thb": "1000000"}
     result = normalize().normalize_row(row, admin=admin)
 
     assert result.asset["province"] == "พระนครศรีอยุธยา"
     assert result.asset["province_code"] == "14"
     assert result.asset["district_code"] == "1401"
     assert result.asset["subdistrict_code"] == "140101"
-    assert result.issues == []
+    assert [i for i in result.issues if i.code.startswith("LOCATION")] == []
 
 
 def test_province_code_unknown(admin):
@@ -45,8 +45,8 @@ def test_district_must_belong_to_province(admin):
 
 def test_absent_location_is_not_an_exception(admin):
     row = {"source_id": "GSB", "source_code": "4", "province": None, "district": None,
-           "subdistrict": None}
+           "subdistrict": None, "price_thb": "1000000"}
     result = normalize().normalize_row(row, admin=admin)
 
     assert result.asset["province_code"] is None
-    assert result.issues == []
+    assert [i for i in result.issues if i.code.startswith("LOCATION")] == []

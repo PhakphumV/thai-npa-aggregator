@@ -42,6 +42,12 @@ def _cell(value: object) -> str:
     return str(value)
 
 
+def read_raw_csv(path: Path | str) -> list[dict[str, str]]:
+    """Read back an L0 file. Values stay strings: parsing is the normalizer's job."""
+    with Path(path).open(encoding="utf-8", newline="") as handle:
+        return [dict(row) for row in csv.DictReader(handle)]
+
+
 def write_raw_csv(path: Path | str, rows: Iterable[Mapping[str, object]]) -> None:
     """Write rows in RAW_COLUMNS order: UTF-8, no BOM, bare \\n, RFC 4180 quoting."""
     target = Path(path)
