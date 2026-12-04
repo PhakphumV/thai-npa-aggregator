@@ -65,8 +65,21 @@ PYTHONPATH=src python3 -m npa_ingest gsb --out data/raw/raw_gsb.csv --allow-live
 Outputs `raw_gsb.csv` plus `raw_gsb.csv.report.json` with the run status, rejected-row
 count, and the collected-vs-source-count reconciliation (tolerance ±2%).
 
-Live access is opt-in because permission is recorded, not granted (PRD §7). `data/raw/` is
-gitignored — raw captures stay local and are deleted after 30 days.
+Live access is opt-in because permission is recorded, not granted (PRD §7). `data/` is
+gitignored — raw captures and the derived dataset stay local.
+
+## Normalizing to the canonical contract
+
+Turns the raw L0 file into `assets.csv` (35 columns, `docs/schema/canonical-asset.md`) plus a
+review report for anything that could not be trusted:
+
+```bash
+PYTHONPATH=src python3 -m npa_ingest normalize --raw data/raw/raw_gsb.csv --out data/assets.csv
+```
+
+Writes `data/assets.csv`, `data/assets.csv.review.csv` (source record, code, severity, field,
+raw value, reason) and `data/assets.csv.summary.json`. Deterministic: the same input produces
+byte-identical output.
 
 
 ## Status
