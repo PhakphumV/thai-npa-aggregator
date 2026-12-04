@@ -13,9 +13,8 @@ venv/
 .ruff_cache/
 *.egg-info/
 
-# Local artifacts that must never be committed
-data/raw/
-data/captures/
+# Local artifacts that must never be committed (PRD: no dataset or captures in the repo)
+data/
 .env
 .env.*
 *.log
