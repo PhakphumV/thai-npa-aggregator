@@ -63,6 +63,22 @@ def test_page_size_is_carried_in_the_request(page_one):
     assert "page_size=7" in adapter.transport.requested[0]
 
 
+def test_cap_marks_the_run_truncated(page_one, page_two, page_three_short):
+    gsb = require("npa_ingest.gsb")
+    adapter = gsb.GsbAdapter(
+        transport=FakeTransport({1: page_one, 2: page_two, 3: page_three_short}),
+        page_size=2,
+        fetched_at="2026-12-04T02:00:00Z",
+        max_pages=1,
+    )
+    result = adapter.collect()
+
+    # One page of a five-record set is not a complete run, even though the page was full.
+    assert result.report.status == "truncated"
+    assert result.report.truncated is True
+    assert result.report.collected < result.report.observed_total
+
+
 def test_collect_is_idempotent_for_the_same_input(page_one, page_two, page_three_short):
     first = adapter_for({1: page_one, 2: page_two, 3: page_three_short}).collect()
     second = adapter_for({1: page_one, 2: page_two, 3: page_three_short}).collect()
