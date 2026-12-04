@@ -14,7 +14,7 @@ venv/
 *.egg-info/
 
 # Local artifacts that must never be committed (PRD: no dataset or captures in the repo)
-data/
+/data/
 .env
 .env.*
 *.log

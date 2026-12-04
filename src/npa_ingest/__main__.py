@@ -2,6 +2,7 @@
 
     python3 -m npa_ingest gsb --out data/raw/raw_gsb.csv [--allow-live]
     python3 -m npa_ingest normalize --raw data/raw/raw_gsb.csv --out data/assets.csv
+    python3 -m npa_ingest validate --csv data/assets.csv
 
 Live access is opt-in and refused unless the ADR gated the source in.
 """
@@ -13,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import gsb, normalize
+from . import contract, gsb, normalize
 from .fetch import MIN_INTERVAL_SECONDS, USER_AGENT
 from .raw_export import read_raw_csv, write_raw_csv
 
@@ -40,6 +41,11 @@ def build_parser() -> argparse.ArgumentParser:
     norm.add_argument("--raw", required=True, type=Path, help="input raw CSV from the collector")
     norm.add_argument("--out", required=True, type=Path, help="destination for assets.csv")
     norm.add_argument("--review", type=Path, help="review report path (default <out>.review.csv)")
+
+    check = sub.add_parser("validate", help="check a canonical assets.csv against the contract")
+    check.add_argument("--csv", required=True, type=Path, help="file to validate")
+    check.add_argument("--schema", type=Path, help="override the bundled schema")
+    check.add_argument("--max-errors", type=int, default=50, help="violations to print (default 50)")
     return parser
 
 
@@ -139,6 +145,12 @@ def _normalize(args: argparse.Namespace) -> int:
     return 0
 
 
+def _validate(args: argparse.Namespace) -> int:
+    report = contract.validate_csv(args.csv, contract.load_schema(args.schema))
+    print(contract.format_violations(report, limit=args.max_errors))
+    return 0 if report.ok else 1
+
+
 def _write_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -149,6 +161,8 @@ def main(argv: list[str] | None = None) -> int:
         return _collect(args)
     if args.command == "normalize":
         return _normalize(args)
+    if args.command == "validate":
+        return _validate(args)
     raise SystemExit(f"unknown command: {args.command}")
 
 
