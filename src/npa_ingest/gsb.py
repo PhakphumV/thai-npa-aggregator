@@ -89,6 +89,7 @@ class RunReport:
     rejected_count: int = 0
     truncated: bool = False
     errors: list[PageError] = field(default_factory=list)
+    rejections: list[Rejected] = field(default_factory=list)
 
     @property
     def reconciliation_ratio(self) -> float | None:
@@ -276,6 +277,7 @@ class GsbAdapter:
             if report.observed_total == 0:
                 report.observed_total = result.asset_count
             report.rejected_count += len(result.rejected)
+            report.rejections.extend(result.rejected)
             for row in result.rows:
                 code = row["source_code"]
                 if code in seen:
