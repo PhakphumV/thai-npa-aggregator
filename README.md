@@ -49,6 +49,25 @@ python3 -m pytest
 Tests use saved fixtures only and never touch the network. Behaviour is specified in
 `features/` as Gherkin; each scenario names the pytest test that executes it.
 
+## Collecting the first source
+
+GSB publishes its listing as JSON inside the server-rendered payload, so collection is a
+plain HTTP walk — no browser, no HTML scraping (see `docs/adr/0001-first-source-selection.md`).
+
+```bash
+# What the run would do, without contacting the source
+PYTHONPATH=src python3 -m npa_ingest gsb --out data/raw/raw_gsb.csv
+
+# Collect: 1 request/second, identifiable User-Agent, ~87 pages for 4.3k assets
+PYTHONPATH=src python3 -m npa_ingest gsb --out data/raw/raw_gsb.csv --allow-live
+```
+
+Outputs `raw_gsb.csv` plus `raw_gsb.csv.report.json` with the run status, rejected-row
+count, and the collected-vs-source-count reconciliation (tolerance ±2%).
+
+Live access is opt-in because permission is recorded, not granted (PRD §7). `data/raw/` is
+gitignored — raw captures stay local and are deleted after 30 days.
+
 
 ## Status
 
