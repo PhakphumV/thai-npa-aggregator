@@ -11,12 +11,18 @@ numbers so assessments stay comparable across sources.
 >
 > 1. Compliance is assessed before technical feasibility, and a compliance failure is a
 >    hard stop. No amount of clean data or easy parsing offsets it.
-> 2. Unclear permission means no-go, pending clarification. "Probably allowed" is not a
->    finding.
-> 3. Logins, CAPTCHAs, paywalls, or anti-bot protections are never bypassed. If the
->    content is behind one, record it and stop.
-> 4. Every factual claim carries an evidence URL and a retrieval timestamp.
-> 5. Nothing in this document is a raw capture. Quote at most a few words of source text,
+> 2. A source is enabled once its terms and `robots.txt` are reviewed and a permission
+>    request is recorded (PRD §7), not only when permission is granted. Unclear permission
+>    is not a finding, so the request itself is the finding: log who was asked, when, and
+>    where in [source-inventory.md](source-inventory.md).
+> 3. Explicit prohibition — in `robots.txt`, terms, or a legal notice — is a hard stop.
+>    "No explicit ban" is not permission.
+> 4. Content reachable only by defeating an access control is out of scope: logins,
+>    CAPTCHAs, paywalls, and User-Agent allowlists that answer browser clients and refuse
+>    everything else. Record the filter and stop. Impersonating a browser is the same act
+>    as defeating a challenge.
+> 5. Every factual claim carries an evidence URL and a retrieval timestamp.
+> 6. Nothing in this document is a raw capture. Quote at most a few words of source text,
 >    and never any personal data.
 
 ---
@@ -31,7 +37,7 @@ numbers so assessments stay comparable across sources.
 | Listing entry point(s) | |
 | Assessor | |
 | Assessment date | YYYY-MM-DD |
-| Template version | 1.0.0 |
+| Template version | 1.1.0 |
 | Status | `DRAFT` / `FINAL` / `SUPERSEDED` |
 | Supersedes | |
 
@@ -39,16 +45,18 @@ numbers so assessments stay comparable across sources.
 
 ## A. Compliance and access-control gate (hard stop)
 
-Answer every row with `YES` / `NO` / `UNCLEAR` plus an evidence reference (`E1`, `E2`, …
-from section E). Any `NO` or `UNCLEAR` on rows A2–A8 blocks the gate; record the gate
-verdict in A9 and do not score section F as `GO`.
+Answer every row with `YES` / `NO` / `UNCLEAR` / `RECORDED` plus an evidence reference (`E1`,
+`E2`, … from section E). Any `NO` on rows A2–A8 blocks the gate. `UNCLEAR` blocks it too, with one
+exception: A4 passes as `RECORDED` when the outreach is logged in `source-inventory.md`. A6 has no
+exception — if only a browser-looking client can read the page, the gate fails. Record the verdict in
+A9 and do not score section F as `GO` after a failure.
 
 | # | Check | Answer | Evidence | Notes |
 | - | ----- | ------ | -------- | ----- |
 | A1 | Official identity confirmed (legal entity, official domain, page owned by the source) | | | |
 | A2 | Terms of use retrieved and read in full | | | Quote the clauses that govern automated access and reuse |
 | A3 | `robots.txt` retrieved and read in full | | | Quote relevant `User-agent` / `Disallow` lines verbatim |
-| A4 | Automated access permitted by terms, or explicit permission obtained in writing | | | Name the document or contact; "no explicit ban" is `UNCLEAR` |
+| A4 | No prohibition on automated access, and a permission request recorded | | | `YES` (permission granted) / `RECORDED` (request sent, no reply) / `NO` (prohibited). `RECORDED` passes the gate; `NO` never does |
 | A5 | Reuse of listing content permitted (redistribution, derived dataset, attribution terms) | | | Storage for internal analysis and public re-publication are different rights |
 | A6 | No login, CAPTCHA, OTP, or anti-bot protection on the required pages | | | If present: `NO`, stop, do not attempt workarounds |
 | A7 | Documented or observable rate limits respected by ≤1 request/second | | | Note any stricter published limit |
@@ -211,10 +219,13 @@ Weighted score = weight × score ÷ 3, summed. Report the total to one decimal p
 
 **Thresholds**
 
-- `GO` — total ≥ 70.0, no hard stop, no unresolved permission question.
-- `GO WITH CONDITIONS` — total ≥ 55.0, no hard stop; conditions must be named and
-  closable before the adapter is written.
-- `NO-GO` — total < 55.0, or any hard stop, or an unresolved permission question.
+- `GO` — total ≥ 70.0, no hard stop, permission granted.
+- `GO WITH CONDITIONS` — total ≥ 55.0, no hard stop, permission `RECORDED`; conditions must
+  be named and closable before the adapter is written.
+- `DEFER` — total below the floor because the assessment could not see enough structure
+  (a browser-only source). Not a rejection; a later-slot candidate.
+- `NO-GO` — any hard stop (explicit prohibition, or content only a browser can reach), or
+  total < 55.0 on a source that was fully visible.
 - Scores never override a blocked gate. A `FAIL` in A9 is `NO-GO` regardless of total.
 
 ---
