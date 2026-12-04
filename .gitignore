@@ -1,0 +1,21 @@
+# OS / editor
+.DS_Store
+.Thumbs.db
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local artifacts that must never be committed
+data/raw/
+data/captures/
+.env
+.env.*
+*.log
