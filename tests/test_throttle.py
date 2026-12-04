@@ -39,13 +39,19 @@ def test_user_agent_is_identifiable():
     assert "https://github.com" in ua
 
 
-def test_adapter_refuses_to_run_without_a_throttle():
-    gsb = require("npa_ingest.gsb")
-    from conftest import FakeTransport
+def test_http_client_requires_a_throttle():
+    fetch = require("npa_ingest.fetch")
 
     try:
-        gsb.GsbAdapter(transport=FakeTransport({}), page_size=2)
+        fetch.HttpClient(throttle=None)
     except ValueError as exc:
         assert "throttle" in str(exc).lower()
     else:
-        raise AssertionError("an unthrottled adapter must not be constructible")
+        raise AssertionError("an unthrottled HTTP client must not be constructible")
+
+
+def test_adapter_builds_a_throttled_client_by_default():
+    gsb = require("npa_ingest.gsb")
+    adapter = gsb.GsbAdapter(page_size=2)
+    assert adapter.throttle is not None
+    assert adapter.transport.throttle is adapter.throttle
