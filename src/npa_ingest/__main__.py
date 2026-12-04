@@ -9,6 +9,7 @@ reviewers can exercise the CLI without touching a source.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from pathlib import Path
@@ -47,6 +48,12 @@ def main(argv: list[str] | None = None) -> int:
 
     write_raw_csv(args.out, result.rows)
     report = result.report
+    rejected_path = args.out.with_suffix(args.out.suffix + ".rejected.csv")
+    with rejected_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(["page", "asset_code", "reason"])
+        for item in report.rejections:
+            writer.writerow([item.page, item.asset_code or "", item.reason])
     ratio = report.reconciliation_ratio
     summary = {
         "source_id": report.source_id,
@@ -58,6 +65,10 @@ def main(argv: list[str] | None = None) -> int:
         "duplicates": report.duplicate_count,
         "rejected": report.rejected_count,
         "truncated": report.truncated,
+        "rejections": [
+            {"page": r.page, "asset_code": r.asset_code, "reason": r.reason}
+            for r in report.rejections
+        ],
         "reconciliation": {
             "ratio": ratio,
             "tolerance": TOLERANCE,
@@ -65,6 +76,7 @@ def main(argv: list[str] | None = None) -> int:
         },
         "errors": [{"page": e.page, "reason": e.reason} for e in report.errors],
         "output": str(args.out),
+        "rejected_output": str(rejected_path),
         "user_agent": USER_AGENT,
     }
     report_path = args.out.with_suffix(args.out.suffix + ".report.json")

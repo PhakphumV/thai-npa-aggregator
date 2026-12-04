@@ -63,6 +63,15 @@ def test_page_size_is_carried_in_the_request(page_one):
     assert "page_size=7" in adapter.transport.requested[0]
 
 
+def test_rejections_are_reported(malformed_payload):
+    adapter = adapter_for({1: malformed_payload}, page_size=3)
+    result = adapter.collect()
+
+    assert result.report.rejected_count == 1
+    assert [r.asset_code for r in result.report.rejections] == ["9102"]
+    assert "price" in result.report.rejections[0].reason or "area" in result.report.rejections[0].reason
+
+
 def test_cap_marks_the_run_truncated(page_one, page_two, page_three_short):
     gsb = require("npa_ingest.gsb")
     adapter = gsb.GsbAdapter(
