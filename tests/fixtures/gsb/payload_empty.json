@@ -1,0 +1,18 @@
+{
+  "props": {
+    "pageProps": {
+      "list": {
+        "status": 200,
+        "message": "สำเร็จ",
+        "asset_count": 0,
+        "data": {
+          "asset_type": null,
+          "count": 0,
+          "page": "1",
+          "page_size": "2",
+          "rows": []
+        }
+      }
+    }
+  }
+}

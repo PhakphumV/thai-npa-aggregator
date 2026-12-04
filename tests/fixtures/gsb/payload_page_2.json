@@ -1,0 +1,91 @@
+{
+  "props": {
+    "pageProps": {
+      "list": {
+        "status": 200,
+        "message": "สำเร็จ",
+        "asset_count": 5,
+        "data": {
+          "asset_type": null,
+          "count": 5,
+          "page": "2",
+          "page_size": "2",
+          "rows": [
+            {
+              "asset_id": "9001",
+              "asset_group_id": "GSBLB202600001",
+              "asset_group_id_npa": "TST-LB-A-000001",
+              "asset_type_id": 342,
+              "asset_type_desc": "ที่ดินพร้อมสิ่งปลูกสร้าง",
+              "asset_subtype_desc": "ทาวน์เฮ้าส์",
+              "asset_name": null,
+              "village_head": "หมู่บ้านทดสอบ (เฟส 1)",
+              "building_name": null,
+              "province_name": "พระนครศรีอยุธยา",
+              "district_name": "บางปะอิน",
+              "sub_district_name": "สามเรือน",
+              "xprice": 1250000,
+              "xprice_normal": 1450000,
+              "current_offer_price": null,
+              "order_price": null,
+              "group_sell_price": null,
+              "group_special_price": null,
+              "rai_ngan_wa": "0 ไร่ 1 งาน 54.30 ตร.ว",
+              "sum_rai": 0,
+              "sum_ngan": 1,
+              "sum_square_wa": 54.3,
+              "square_meter": 163.5,
+              "xpublic": "Y",
+              "xtype": "ติดต่อธนาคาร",
+              "ind_flag": "N",
+              "promo_type": null,
+              "promotion_type": null,
+              "image_id": "1366727",
+              "deed_info": "โฉนดที่ดิน 11111",
+              "registered_no": null,
+              "events": "[]",
+              "seq": "1",
+              "is_recommend": "N",
+              "asset_type_dev": "npa"
+            },
+            {
+              "asset_id": "9004",
+              "asset_group_id": "GSBLD202600004",
+              "asset_group_id_npa": "TST-LD-B-000004",
+              "asset_type_id": 341,
+              "asset_type_desc": "ที่ดิน",
+              "asset_subtype_desc": null,
+              "asset_name": null,
+              "village_head": null,
+              "building_name": null,
+              "province_name": "นครราชสีมา",
+              "district_name": "ปากช่อง",
+              "sub_district_name": "หนองสาหร่าย",
+              "xprice": 420000,
+              "xprice_normal": null,
+              "current_offer_price": null,
+              "order_price": null,
+              "rai_ngan_wa": "1 ไร่ 2 งาน 0 ตร.ว",
+              "sum_rai": 1,
+              "sum_ngan": 2,
+              "sum_square_wa": 0,
+              "square_meter": null,
+              "xpublic": "Y",
+              "xtype": "ติดต่อธนาคาร",
+              "ind_flag": "N",
+              "promo_type": null,
+              "promotion_type": null,
+              "image_id": null,
+              "deed_info": null,
+              "registered_no": null,
+              "events": "[]",
+              "seq": "2",
+              "is_recommend": "N",
+              "asset_type_dev": "npa"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "props": {
+    "pageProps": {
+      "list": {
+        "status": 200,
+        "message": "สำเร็จ",
+        "asset_count": 3,
+        "data": {
+          "asset_type": null,
+          "count": 3,
+          "page": "1",
+          "page_size": "3",
+          "rows": [
+            {
+              "asset_id": "9101",
+              "asset_group_id": "GSBLD202600101",
+              "asset_group_id_npa": "TST-LD-D-000101",
+              "asset_type_id": 341,
+              "asset_type_desc": "ที่ดิน",
+              "province_name": "ขอนแก่น",
+              "district_name": "เมืองขอนแก่น",
+              "sub_district_name": "ในเมือง",
+              "xprice": 350000,
+              "rai_ngan_wa": "0 ไร่ 0 งาน 50 ตร.ว",
+              "sum_rai": 0,
+              "sum_ngan": 0,
+              "sum_square_wa": 50,
+              "square_meter": null
+            },
+            {
+              "asset_id": "9102",
+              "asset_group_id": "GSBLD202600102",
+              "asset_group_id_npa": "TST-LD-D-000102",
+              "asset_type_id": 341,
+              "asset_type_desc": "ที่ดิน",
+              "province_name": "ขอนแก่น",
+              "district_name": "บ้านไผ่",
+              "sub_district_name": "บ้านไผ่",
+              "xprice": null,
+              "current_offer_price": null,
+              "order_price": null,
+              "rai_ngan_wa": "ไม่ระบุ",
+              "sum_rai": null,
+              "sum_ngan": null,
+              "sum_square_wa": null,
+              "square_meter": null,
+              "note": "row with unparseable area and no price"
+            },
+            {
+              "asset_id": "9103",
+              "asset_group_id": "GSBLD202600103",
+              "asset_group_id_npa": "TST-LD-D-000103",
+              "asset_type_id": 341,
+              "asset_type_desc": "ที่ดิน",
+              "province_name": "อุดรธานี",
+              "district_name": "เมืองอุดรธานี",
+              "sub_district_name": "หมากแข้ง",
+              "xprice": 780000,
+              "rai_ngan_wa": "0 ไร่ 1 งาน 75 ตร.ว",
+              "sum_rai": 0,
+              "sum_ngan": 1,
+              "sum_square_wa": 75,
+              "square_meter": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}
