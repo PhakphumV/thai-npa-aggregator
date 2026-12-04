@@ -38,6 +38,18 @@ tests/            # offline tests, sanitized fixtures only
 - Logins, CAPTCHAs, and anti-bot protections are never bypassed. An ambiguous permission
   is a no-go until clarified.
 
+## Running the tests
+
+Python 3.11+ with pytest, no other dependencies:
+
+```bash
+python3 -m pytest
+```
+
+Tests use saved fixtures only and never touch the network. Behaviour is specified in
+`features/` as Gherkin; each scenario names the pytest test that executes it.
+
+
 ## Status
 
 Delivery 2 (L0 ingestion to canonical `assets.csv`) is in progress; work is tracked in

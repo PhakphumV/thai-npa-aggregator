@@ -1,0 +1,37 @@
+{
+  "props": {
+    "pageProps": {
+      "list": {
+        "status": 200,
+        "message": "สำเร็จ",
+        "asset_count": 5,
+        "data": {
+          "asset_type": null,
+          "count": 5,
+          "page": "3",
+          "page_size": "2",
+          "rows": [
+            {
+              "asset_id": "9005",
+              "asset_group_id": "GSBCD202600005",
+              "asset_group_id_npa": "TST-CD-C-000005",
+              "asset_type_id": 343,
+              "asset_type_desc": "คอนโด/อาคารชุด/ห้องชุด",
+              "province_name": "เชียงใหม่",
+              "district_name": "เมืองเชียงใหม่",
+              "sub_district_name": "ช้างเผือก",
+              "xprice": 890000,
+              "rai_ngan_wa": "0 ไร่ 0 งาน 33.1 ตร.ว",
+              "sum_rai": 0,
+              "sum_ngan": 0,
+              "sum_square_wa": 33.1,
+              "square_meter": 38.2,
+              "xpublic": "Y",
+              "seq": "1"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
